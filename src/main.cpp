@@ -23,6 +23,10 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb/stb_image.h"
 #include "font8x8/font8x8_basic.h"
+#ifdef _WIN32   // (used by tests only) Windows has _putenv_s instead
+static int setenv(const char* n, const char* v, int) { return _putenv_s(n, v); }
+static int unsetenv(const char* n) { return _putenv_s(n, ""); }
+#endif
 #include "importer.inc"
 
 #ifdef __EMSCRIPTEN__
