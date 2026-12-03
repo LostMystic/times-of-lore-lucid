@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<title>Times of Lore</title>
+<!-- Where the title menu's Exit leads: the game isn't running here. It compares the version this
+     browser last played with the server's (version.json), shows What's new, can download the new
+     version's files ahead of time (Update now) and starts the game again. -->
+<style>
+  :root { --bg: #0b0906; --panel: #15110b; --fg: #e8dcc0; --gold: #d8b048; --dim: #8a8070; --ok: #8fd07a; --line: #d8b04855; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--fg); font: 16px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 16px; }
+  h1 { color: var(--gold); font-weight: normal; letter-spacing: .08em; font-size: 2rem; margin: 0 0 4px; text-align: center; }
+  .sub { color: var(--dim); text-align: center; margin: 0 0 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 16px 18px; margin: 0 0 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .row span:first-child { color: var(--dim); }
+  #state { margin: 10px 0 0; }
+  #state.new { color: var(--gold); }
+  #state.ok { color: var(--ok); }
+  #bar { height: 8px; border: 1px solid var(--gold); margin: 12px 0 4px; }
+  #bar div { height: 100%; width: 0; background: var(--gold); transition: width .15s; }
+  #notes { margin: 6px 0 0; padding-left: 18px; }
+  #notes li { margin: 2px 0; }
+  h2 { font-weight: normal; color: var(--gold); font-size: 1rem; margin: 0 0 4px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+  button { font: inherit; padding: 10px 22px; cursor: pointer; border: 1px solid var(--gold); background: transparent; color: var(--fg); }
+  button.main { background: var(--gold); color: #000; }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TIMES OF LORE</h1>
+  <p class="sub">The game is closed. Your saves are kept in this browser.</p>
+  <div class="card">
+    <div class="row"><span>On this computer</span><span id="have">…</span></div>
+    <div class="row"><span>On the server</span><span id="server">checking…</span></div>
+    <p id="state"></p>
+    <div id="bar" hidden><div></div></div>
+    <p id="progress" class="sub" style="margin:0;text-align:left" hidden></p>
+  </div>
+  <div class="card" id="whatsnew" hidden>
+    <h2>What's new</h2>
+    <ul id="notes"></ul>
+  </div>
+  <div class="buttons">
+    <button id="update" class="main" hidden>Update now</button>
+    <button id="start">Start the game</button>
+    <button id="check">Check again</button>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const KEY = 'tol_version', FETCHED = 'tol_fetched';
+  let server = null;
+  const label = v => v ? v.version + (v.built ? ' (' + v.built + ')' : '') : 'none yet';
+  const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const mb = b => (b / 1048576).toFixed(1);
+
+  async function check() {
+    $('state').className = '';
+    $('state').textContent = '';
+    $('server').textContent = 'checking…';
+    const have = load(KEY);
+    $('have').textContent = label(have);
+    try {
+      const r = await fetch('version.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      server = await r.json();
+    } catch (e) {
+      $('server').textContent = 'not reachable';
+      $('state').textContent = 'Could not reach the server. Check your connection and try again.';
+      return;
+    }
+    $('server').textContent = label(server);
+    if (server.notes && server.notes.length) {
+      $('notes').replaceChildren(...server.notes.map(n => Object.assign(document.createElement('li'), { textContent: n })));
+      $('whatsnew').hidden = false;
+    }
+    const fetched = load(FETCHED);
+    const size = (server.files || []).reduce((a, f) => a + f.size, 0);
+    if (have && have.version === server.version) {
+      $('state').className = 'ok';
+      $('state').textContent = 'You have the latest version.';
+      $('update').hidden = true;
+      $('start').classList.add('main');
+    } else if (fetched && fetched.version === server.version) {
+      $('state').className = 'ok';
+      $('state').textContent = 'The newest version is downloaded. Start the game to play it.';
+      $('update').hidden = true;
+      $('start').classList.add('main');
+    } else {
+      $('state').className = 'new';
+      $('state').textContent = (have ? 'A new version is available' : 'The game is ready to download') +
+        (size ? ': ' + mb(size) + ' MB.' : '.');
+      $('update').hidden = false;
+      $('start').classList.remove('main');
+    }
+  }
+
+  // Download the new version's files into the browser's cache (the same ?v= addresses the game
+  // page asks for), so starting the game afterwards is instant.
+  $('update').onclick = async () => {
+    if (!server) return;
+    $('update').disabled = $('check').disabled = true;
+    $('bar').hidden = $('progress').hidden = false;
+    const files = server.files || [];
+    const total = files.reduce((a, f) => a + f.size, 0) || 1;
+    let done = 0;
+    try {
+      for (const f of files) {
+        const r = await fetch(f.name + '?v=' + server.version);
+        if (!r.ok) throw new Error(f.name + ': ' + r.status);
+        const reader = r.body.getReader();
+        for (;;) {
+          const { done: end, value } = await reader.read();
+          if (end) break;
+          done += value.length;
+          $('bar').firstElementChild.style.width = Math.min(100, 100 * done / total) + '%';
+          $('progress').textContent = mb(done) + ' of ' + mb(total) + ' MB';
+        }
+      }
+      save(FETCHED, { version: server.version, built: server.built });
+      $('progress').textContent = 'Done.';
+      await check();
+    } catch (e) {
+      $('state').className = '';
+      $('state').textContent = 'The download stopped (' + e.message + '). Try again.';
+    }
+    $('update').disabled = $('check').disabled = false;
+  };
+  $('start').onclick = () => { location.href = './'; };
+  $('check').onclick = check;
+  check();
+</script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+# What the townsfolk say (written for this port; the game's own speakers keep CONVERSE.DAT).
+# "@place stage" starts a block: places eralan lankwell rhyder treela hampton ganestor country;
+# stages 0-3 follow how far the quest has gone (by the original's score thresholds: under 5000,
+# under 20000, under 90000, beyond). Each rumour is three lines: K: to the Knight, V: to the
+# Valkyrie, B: to the Barbarian. A person keeps to one rumour until the stage changes.
+
+@eralan 0
+K: Good day, sir knight. The steward keeps the castle gates shut these days; even honest folk wait outside.
+V: A shield-maiden from the north, in Eralan? The steward's men will want to know your business.
+B: Keep your axe in its loop, northman. The last of your kind through here burned three barns.
+K: They say the King sailed for the old homelands and never sent word. The steward rules in his name, but not with his heart.
+V: My grandmother says the King's ship was seen once, far out, and then never again. Do your people tell that tale?
+B: The King left, and your raiders came. Some say that is no chance. I say nothing, mind.
+K: The harbour master swears the fishing fleet sees lights on the sea at night. Lanterns, with no ships under them.
+V: The fishermen are afraid of lights on the water. You look like you have sailed colder seas; does it frighten you?
+B: Ask the fishermen about the lights on the sea. They blame your people for that too.
+K: A knight should sup at the inn here. The innkeeper keeps the best rooms for those who serve the crown.
+V: The innkeeper will rent you a room, lady, and he does not water the ale. Much.
+B: The inn will take your gold like anyone's. Whether it will take you is another matter.
+K: The castle guard is half what it was. The steward pays them late, and the good ones leave for Ganestor.
+V: The castle guard eyes every stranger. They eyed me for a week, and I was born here.
+B: The guards at the castle have orders about your sort. I would not walk too near the gate.
+K: Bandits on the Lankwell road, sir. If you go south, ride with your visor down.
+V: The south road to Lankwell is not safe. Though I would pity the bandit who tried you.
+B: Bandits on the south road. Real ones, not the kind people say you are.
+
+@eralan 1
+K: Word is a knight cleared the north road of brigands. Was that you, sir? The steward pretends not to have heard.
+V: There is talk in the market of a northern woman with a sword like lightning. Everyone wants to buy her a drink.
+B: A barbarian who fights for us. I did not believe it until the baker's boy showed me the dead orc.
+K: The steward has doubled the tithe again. Where it goes, no one knows; certainly not to the walls.
+V: The tithe is doubled and the granary half empty. If you see the steward, tell him the people are counting.
+B: The steward taxes us to buy swords, and the swords stay locked in the castle. Your folk would at least spend it.
+K: Strange beasts in the Dark Forest, sir. The woodcutters will not go past the first stream any more.
+V: The woodcutters have stopped going into the Dark Forest. They say the trees are watching. Do trees watch in the north?
+B: The woodcutters fear the Dark Forest. You look like a man who would walk in there for the fun of it.
+K: A rider came through from Treela, white as milk. Something about the Enchanted Forest, but he would not say what.
+V: A rider from Treela said the forest folk are leaving their homes. Who leaves a home in an enchanted wood?
+B: The Treela rider would not talk to me. He will talk to you; you scare him more.
+K: The old soldiers at the inn say the Ten Year War is not over, only resting. They drink to the King and spit at the castle.
+V: The old soldiers remember your people at the walls. Some of them remember them kindly; one of them married one.
+B: The old soldiers at the inn fought your fathers. Buy them an ale and they might tell you who won.
+K: There is a reward posted for anyone who brings news of the King. Half the town has invented some.
+V: Everyone has a story about the King these days. Mine involves a dragon, but I admit I made it up.
+B: People pay for news of the King. Tell them he is dead and they will throw you in the harbour.
+
+@eralan 2
+K: The dead walk in the old barrows, sir knight. The priests say it has not happened since before the kingdom.
+V: Skeletons on the roads at night. Even the dogs will not go out. Have you fought the dead before?
+B: The dead are walking. For once nobody blames the barbarians. I am almost sorry.
+K: They whisper that the steward meets hooded men by night. I say nothing; I only sweep the castle steps.
+V: Hooded men go in and out of the castle after dark. If you are going to find out why, take a torch.
+B: Hooded men visit the steward at night. If you break a few heads finding out why, nobody here will weep.
+K: Your name is known in every tavern now, sir. The minstrels have three songs about you and all of them are wrong.
+V: The children play at being you in the square, lady. The ones with wooden swords always win.
+B: The children here play at being you. They used to play at running away from you.
+K: The harbour is closed; no ship will sail with those lights on the water. The fish rot on the quay.
+V: No ships leave the harbour now. Whatever is out on the sea, it frightens sailors more than storms.
+B: The harbour is shut. Sailors are superstitious, and today they have a point.
+K: The castle archers saw something enormous fly over the Dark Forest at dusk. They would not say what shape.
+V: Something with great wings flies over the forest at dusk. If you mean to hunt it, I want to watch.
+B: A great winged thing over the Dark Forest. Your gods or ours, northman, it is coming for someone.
+K: Bread is dear and swords are dearer. The smith says he has not been paid by the castle since spring.
+V: The smith would make you a blade for nothing, lady, if you promise to use it on whatever haunts the barrows.
+B: The smith says if you bring him orc iron he will forge you something worthy. I think he likes you.
+
+@eralan 3
+K: Darkness gathers in the north, sir knight. The whole town prays that you are the King's hand in this.
+V: They say it all ends soon, one way or another. If it ends your way, I will dance at your feast.
+B: Even the steward's men bow to you now, northman. Strange times.
+K: Some swear the King's medallion of office still exists, hidden by the false. Find it and you find the truth.
+V: People talk of a token of the King's that was stolen. Whoever has it, the realm follows. Find it before they do.
+B: There is a thing of the King's that was stolen, they say. If you find it, give it back. Or keep it; you have earned it.
+K: The castle is in an uproar. Half the guard has left, the other half watches the stair to the steward's tower.
+V: The steward's tower is lit all night. Whatever he does up there, I hope you are the one who stops it.
+B: The steward hides in his tower. Go and knock. Loudly.
+K: The bells of Eralan have not rung since the King left. The priest says they will ring when the right hand pulls the rope.
+V: The bells will ring again when the realm is whole, the priest says. I would like to hear them before I die.
+B: When it is over, they say, the bells will ring. Pull the rope yourself if they do not.
+K: Every family here has someone on the roads, or in the barrows, or gone. Bring them home, sir, if you can.
+V: My brother went to fight at the Temple and has not come back. If you see a red-haired boy with a crooked spear, send him home.
+B: My son wanted to be like you. I told him to be like you and come back alive.
+K: Whatever you are walking into, sir knight, the whole of Eralan walks behind you.
+V: Go on, shield-maiden. The north never sent us anything better.
+B: Go on, then. Show them what a barbarian is for.
+
+@lankwell 0
+K: Welcome to Lankwell, sir. We mend nets and sell fish and stay out of the steward's affairs.
+V: A shield-maiden! The fishwives will want to know if northern women really fight bears.
+B: You are a long way from your longships, northman. Do not get any ideas about ours.
+K: The tide brought in a ship's figurehead last week, carved like a crowned man. Nobody will touch it.
+V: A carved crowned head washed up on the beach. The old women say it is an omen. They say that about everything.
+B: A crowned head of wood came in on the tide. Not one of yours, I hope.
+K: The road north to Eralan is long and the bandits know it. Travel by day, sir.
+V: Do not walk the north road at night, lady, unless you are looking for a fight. Ah. I see you are.
+B: Bandits on the road north. They are not afraid of fish. They might be afraid of you.
+K: The innkeeper here cooks the best fish stew in the kingdom. He will tell you so himself.
+V: Try the fish stew at the inn. In the north you eat it frozen, I hear.
+B: Eat at the inn. The cook will not ask your name, only whether you want more.
+K: There is a cave in the cliffs the children are forbidden to enter. So of course they all have.
+V: The cave in the south cliffs breathes, the children say. Warm air in winter. I have never dared look.
+B: There is a cave in the cliffs. Smells like something lives there. Something bigger than you.
+K: The fleet lost two boats to the reef this year. Some say the reef moved.
+V: Two boats lost on the reef. The sea here is gentler than yours, but it still takes its share.
+B: The reef took two boats this year. Your gods, ours, the sea does not care.
+
+@lankwell 1
+K: The fishermen saw a light out past the point, sir. Not a ship. Something under the water.
+V: Something glows beneath the sea at night. The young men row out to look. The old men row them back.
+B: Lights under the sea. Your people sail. Do you know what makes them?
+K: A merchant from Hampton said the desert is moving. The dunes crept over the old well in a single night.
+V: The desert is growing, they say in Hampton. The sand will be at our door before my children are grown.
+B: The desert eats the road to Hampton. Even the sand is restless this year.
+K: They speak of you here, sir. A knight who actually gets off his horse to help is a rare thing.
+V: You are the shield-maiden from the songs. My daughter wants a sword now. Thank you very much.
+B: The barbarian who killed the wolves on the north road. The whole town owes you a fish supper.
+K: The smugglers' cove has gone quiet. Even smugglers are afraid of something this season.
+V: Not even the smugglers sail now. When thieves stay home, honest folk should worry.
+B: The smugglers have stopped. I would ask them why, but they have all gone very quiet.
+K: An old woman in the end house reads fortunes in fish bones. She says your road goes east, then north.
+V: The fish-bone woman says a woman with a sword will change the realm. She said it to me, but I think she meant you.
+B: The old fortune teller says a northman will save us. She has been wrong before. Many times.
+K: The salt merchants will not go to Ganestor any more. Too many beasts on the lake road.
+V: No salt reaches Ganestor now; the lake road is crawling with beasts. Someone should clear it.
+B: The lake road to Ganestor is thick with beasts. Hungry ones. Good hunting, if you like that.
+
+@lankwell 2
+K: The dead came up out of the sea last night, sir. Drowned sailors, walking up the beach. We barred the doors.
+V: Drowned men walked out of the waves at the new moon. I have never been so frightened, and I have had nine children.
+B: The drowned walk out of the sea. I would rather face a hundred barbarians. No offence.
+K: The cave in the cliffs has a light in it now, sir, and a sound like chanting.
+V: Someone is singing in the cliff cave at night. Not a sea song. Something older.
+B: There is chanting in the cliff cave. Go and make it stop. You look good at stopping things.
+K: The priest of Lankwell went east to the Temple and has not returned. Nobody else wants to follow.
+V: Our priest went to the Temple of Zangor. The road is dark and the priest was never brave.
+B: Our priest went to that temple in the east. If you find him, kick him home.
+K: They say your name in the same breath as the King's now, sir knight. Mind it does not go to your head.
+V: The singers have you slaying a sea serpent. You have not, have you? That would be a waste of good serpent.
+B: The singers here have made you handsome, barbarian. They exaggerate.
+K: There is a wreck on the reef that was not there yesterday. Black sails. No crew.
+V: A black-sailed ship sits on the reef, empty. The gulls will not land on it.
+B: Black sails on the reef. Not your people's ship. No one's people's ship.
+K: The fish have gone deep. The old men say the sea is holding its breath.
+V: No fish this week. The sea is waiting for something, the old men say.
+B: Empty nets. Even the fish are hiding. Smart fish.
+
+@lankwell 3
+K: Every boat in Lankwell is ready to carry you anywhere you need, sir knight. Just ask.
+V: If you need a boat, lady, take mine. I would rather see it sunk in a good cause than rot.
+B: Need a boat? Take one. Bring it back. Or do not; a hero's wreck is worth something.
+K: The lights at sea are gone. The old men say the danger has moved inland, to where you are going.
+V: The sea is quiet again. Whatever it was has gone to gather with the rest of the darkness.
+B: The sea has calmed. Whatever stirred it has gone north. So should you.
+K: We pray for you at every tide, sir. It is all a fishing village can give.
+V: The children leave shells at the inn door for you. It is a Lankwell custom, for luck.
+B: The children leave shells for you. For luck. Take one. It cannot hurt.
+K: The drowned have gone back into the sea. Whatever called them up has bigger plans now.
+V: The dead returned to the water two nights ago. Something stronger called them away.
+B: The drowned walked back into the sea. Even they want no part of what comes next.
+K: There is a song about you now, sir knight. Sailors sing it while they haul. It is very long.
+V: The sailors made a song about you, lady. It rhymes "Valkyrie" with "fair to see". Badly.
+B: The sailors sing about you. It is the first song here with a barbarian who is not the villain.
+K: When it is done, come back for the stew. It will be on the house.
+V: Come back when it is over. Lankwell owes you more than fish.
+B: When you have saved us, come back. We will feed you until you cannot lift that axe.
+
+@rhyder 0
+K: Rhyder is a hard place, sir knight. The mountains on one side, the Dark Forest on the other.
+V: You will feel at home here, lady. Snow on the peaks, wolves in the passes, and nobody talks much.
+B: Mountain folk do not fear barbarians. We fear the forest. Stay out of the trees.
+K: The pass to the north has been closed by rockfall. Or so the steward's men say. I think someone closed it.
+V: The north pass is blocked. Convenient, if you do not want anyone coming from your homeland.
+B: The pass is blocked. If your people want to come through, they will have to dig.
+K: There is a lake above the village that never freezes, even in the deepest winter.
+V: The high lake never freezes. My father said something warm sleeps under it.
+B: The lake up there stays open all winter. Good fishing, if the thing under it does not fish you.
+K: The miners found old carvings in the deep tunnels. Kings no one remembers.
+V: The miners dug into carved halls older than the kingdom. They closed the tunnel again quickly.
+B: The miners found old halls. Not your people's work. Not ours either.
+K: The wolves came down early this year, sir. Hungrier than usual.
+V: The wolves are bold this winter. Take a torch, or better, take them all on.
+B: The wolves are hungry. So are you, from the look of you. Fair fight.
+K: The woodsmen say there is a clearing in the Dark Forest where nothing grows. Not even moss.
+V: There is a dead clearing in the forest. Birds fly around it, never over it.
+B: A dead place in the forest. Go and see. Come back and tell us. Or do not come back.
+
+@rhyder 1
+K: Orcs on the forest path, sir knight. Organised. Wearing the same colour. Someone is leading them.
+V: The orcs march in step now. Orcs do not march in step. Someone has taught them.
+B: Orcs, in ranks, with banners. Your people never fought like that. I miss them.
+K: The miners heard drums in the deep tunnels, sir. They are not going back down.
+V: Drums under the mountain. The miners will not dig. I do not blame them.
+B: Drums under the mountain. Go and find the drummer. Bring his drum back.
+K: Your fame reaches even up here, sir knight. We heard about the north road.
+V: Even in Rhyder they talk of you. That is rare; we do not talk about anything.
+B: Even here we heard. A barbarian who keeps his word. Mountains have heard everything now.
+K: The herdsmen lost a dozen goats to something that took them whole. No blood. No tracks.
+V: Something takes goats without leaving tracks. A flyer, perhaps. Watch the sky.
+B: Something is eating the goats. Not wolves. Wolves leave bones.
+K: The old hermit came down from the peaks to warn us. Then he went back up, and no one has seen him since.
+V: The hermit of the peaks came down, said "it wakes", and went back. That is all he ever says.
+B: The hermit came down to say something wakes. He seemed pleased. Odd man.
+K: The road to the Temple goes past the high lakes. The pilgrims have stopped using it.
+V: No pilgrims go to the Temple now. The road past the lakes is dangerous.
+B: Nobody walks to the Temple any more. Go and see why. You like seeing why.
+
+@rhyder 2
+K: The dead clearing in the forest has spread, sir. It is twice as wide.
+V: The dead place grows. The trees at its edge are grey now.
+B: The dead clearing is bigger. Whatever lives there is hungry, like the wolves.
+K: Undead walk the mine. The miners sealed it with iron and prayers.
+V: The mine is sealed. They say the dead dig there now, looking for something.
+B: The dead dig in the mine. Go and ask what they want. They will not answer, but go anyway.
+K: Something enormous flew over the peaks at dawn. The goats will not leave their pens.
+V: A great winged shadow passed over the village. I have heard of such things only in the oldest tales.
+B: A great flyer crossed the peaks. If you fight it, let me watch from very far away.
+K: The orc banners are seen by the Temple road. They are guarding something.
+V: The orcs hold the Temple road. They are guarding something. Or someone.
+B: The orcs guard the Temple road. Many orcs. Good, you said you were bored.
+K: The village elder asks that you visit him. He will not say why, sir.
+V: Our elder wants to speak with you. He has not asked to speak with anyone in ten years.
+B: The elder asked for the barbarian. I said you might not come. He said you would.
+K: There are lights in the deep tunnels again. The dead carry lanterns.
+V: The dead have lanterns now. Whatever leads them wants them to see.
+B: The dead carry lights. Easy to find. Easy to break.
+
+@rhyder 3
+K: The mountains are quiet, sir knight. Too quiet. Everything has gone to wherever you are going.
+V: The wolves have left the passes. Even beasts know when to hide.
+B: Everything has left the mountains. Even the dead. They know where the fight is.
+K: The forest clearing has stopped growing. Maybe that means it is ready, sir.
+V: The dead place has stopped spreading. I would rather it kept growing than wait like this.
+B: The dead clearing waits. You should go and end its waiting.
+K: Rhyder's men will follow you if you ask, sir knight. Not many. But stubborn.
+V: Our hunters would follow you, lady. We do not follow many.
+B: Mountain men follow nobody. But for you, a few might.
+K: The hermit came down again. He said "the King's hand is near". Then he smiled at you.
+V: The hermit said the time is near. He looked straight at you when he said it.
+B: The hermit spoke of the King's hand. He looked at your axe. Make of that what you will.
+K: The snow fell red at dawn. The elders say the last battle is coming.
+V: Red snow. In my homeland that means war. Here, they say it means the end.
+B: Red snow. Good omen, where you come from? Here it is not.
+K: Go well, sir knight. The mountains remember those who stand.
+V: Go well, shield-maiden. The peaks will remember you longer than we will.
+B: Go well, barbarian. Mountains do not care, but I do.
+
+@treela 0
+K: Welcome to Treela, sir knight. Walk softly; the trees here listen.
+V: Ah, a stranger who looks at the trees properly. The Enchanted Forest likes you already.
+B: The forest folk do not like axes, northman. Keep yours away from the trees.
+K: The lake in the forest's heart is clear as glass. They say you can see the past in it.
+V: Look into the forest lake on a still night and you see your own grandmother. I saw mine; she scolded me.
+B: The lake shows the past, they say. Do not look in it. Your past is probably long.
+K: The fairy rings have moved this year, sir. Closer to the village.
+V: The mushroom rings are walking. Slowly. They were by the stream last spring.
+B: The fairy rings move. Do not step in one. Even you would not come back right.
+K: Our healers are the best in Albareth. Even the steward sends for them, though he will not admit it.
+V: If you are hurt, our healers can mend almost anything. Except pride; that, they say, mends itself.
+B: Our healers will patch you up. They will not like it, but they will.
+K: The trees here are older than the kingdom, sir knight. Older than the war. Older than names.
+V: Some of these oaks were seedlings when your people first crossed the sea, lady.
+B: These trees saw your people come and go. They will see you go too.
+K: A white stag has been seen at the forest edge. A sign of a true king, they say.
+V: The white stag walks again. The old women say a true heart will follow it.
+B: A white stag. Do not hunt it. Even you would regret it.
+
+@treela 1
+K: The forest is uneasy, sir knight. Some of the trees have turned their leaves away from the north.
+V: The trees whisper at night now. They never used to. Something troubles them.
+B: The trees are angry. Not at you. Not yet.
+K: Strangers in grey cloaks came asking about the forest lake. We told them nothing.
+V: Grey cloaks came looking for the lake. The forest led them in circles until they left.
+B: Grey cloaks came asking questions. The forest got rid of them. It might want your help next time.
+K: Your deeds are told in the forest, sir. The birds carry them.
+V: The birds sing about you, lady. The forest folk understand them. It is very flattering.
+B: The birds tell of a barbarian who protects. The forest folk did not believe it. Now they do.
+K: The wolves of the Dark Forest are coming into ours. That has never happened.
+V: Dark Forest wolves in our trees. The enchantment should keep them out. It is weakening.
+B: Wolves from the Dark Forest are here. Our forest does not want them. Neither do we.
+K: The healers are running out of moonwort. The patch by the lake has withered.
+V: The moonwort by the lake is dying. Without it our healing is half what it was.
+B: The healing herbs are dying. Get hurt less, northman.
+K: The white stag was seen running north, sir. Toward the Temple.
+V: The white stag fled north. Toward the mountains and the Temple. Follow it, perhaps.
+B: The stag went north. Toward the Temple. Even stags know where to go.
+
+@treela 2
+K: Part of the forest has gone grey, sir knight. The trees there are dead but still standing.
+V: A grey sickness spreads in the forest. The trees die standing up. The forest folk weep.
+B: The trees are dying. Something is killing them from the roots. Kill it back.
+K: The lake shows only darkness now. Our seers will not look into it.
+V: The forest lake has turned black. The seers say it shows the future now, not the past.
+B: The lake went black. Do not look in it. That is good advice for everything right now.
+K: The forest folk ask if you will guard Treela while they perform the old rite. It would be an honour, sir.
+V: The elders would ask your help, lady. The forest trusts few, but it trusts you.
+B: The forest folk asked for you. They were very surprised at themselves.
+K: Skeletons in the grey part of the forest. The trees there let them pass.
+V: The dead walk in the grey trees. The forest cannot stop them there.
+B: The dead walk in the grey wood. The forest cannot stop them. You can.
+K: The white stag has not been seen since it ran north. The children leave salt for it anyway.
+V: The children wait for the white stag every evening. It has not come back.
+B: The children wait for their stag. Bring it back if you see it. Or bring them a rabbit.
+K: Our healers say whatever sickens the forest comes from the same place as the dead.
+V: The forest sickness and the walking dead have one source, our seers say. Find it.
+B: One thing sickens the trees and raises the dead. Find it. Hit it.
+
+@treela 3
+K: The forest has gathered itself, sir. All its strength is in its heart now. It is waiting for you.
+V: The trees have gone still. They are holding their breath, lady, like everyone else.
+B: The forest is still. Even the leaves wait. They are waiting for you.
+K: The lake is clear again, but empty. No past, no future. Only now.
+V: The lake shows nothing. Our seers say that means the future is not written yet.
+B: The lake shows nothing. Good. Write something on it.
+K: The white stag came back, sir. It stood at the forest edge and looked at the north, and was gone.
+V: The stag came back at dawn and looked toward the Temple. Then it vanished. The children cried for joy.
+B: The stag came back. It looked at you. Did you notice? It looked right at you.
+K: The forest folk have woven you a cloak of leaves. It will not stop a blade, but the trees will know you.
+V: We made you a garland, lady. Wear it; the forest will make way for you.
+B: The forest folk made you something. A wreath. Do not laugh. Wear it.
+K: Every healer in Treela is ready, sir. Come back hurt if you must, but come back.
+V: Our healers will be waiting. Come back in pieces if you must. Just come back.
+B: Come back hurt if you have to. The healers will grumble. They will still heal you.
+K: Go with the forest's blessing, sir knight. It is older than any king's.
+V: Go with the forest's blessing, lady. It does not give it often.
+B: The forest blesses you, northman. Nobody here believes it either.
+
+@hampton 0
+K: Hampton sits where the roads meet, sir knight. Everything passes through, including trouble.
+V: Every road crosses here, lady. You will hear every rumour in the kingdom at our inn.
+B: Merchants pass through Hampton, and so do raiders. You look like neither.
+K: The caravan masters say the desert ruins have been dug into. Fresh spades. No one admits to it.
+V: Someone is digging at the desert ruins. Not treasure hunters. They would talk about it.
+B: Somebody digs in the ruins. Somebody who does not want to be seen. Go and see them.
+K: Water is dear at the edge of the desert. The well by the east gate is the only sweet one.
+V: Drink from the east well. The others taste of iron and bad luck.
+B: The east well is good. The others will make you sick. Even you.
+K: The road to Ganestor runs past the great lake. Beasts drink there at dusk, sir.
+V: Do not camp by the lake on the way to Ganestor. Things come out of the water to drink.
+B: The lake road has beasts. Big ones. You will like it.
+K: The merchants here would pay well for a guard across the desert, sir knight.
+V: The caravan masters are hiring swords. They would pay double for you, lady.
+B: The caravans need guards. They will not hire a barbarian. They should.
+K: A tinker swears he saw a city in the desert sand at noon, shining. Then it was gone.
+V: A shining city in the desert, seen at noon. Heat madness, most say. Most.
+B: The tinker saw a city in the sand. He was drunk. Probably.
+
+@hampton 1
+K: A caravan was taken in the desert, sir knight. No bodies. Only the camels, wandering home.
+V: The caravan vanished in the desert. The camels came back alone, without their loads.
+B: A caravan gone. Not raiders; raiders take camels. Something else.
+K: The sand is moving toward the road. The old marker stones are half buried.
+V: The desert creeps closer every month. The road to the ruins is gone.
+B: The desert eats the road. The sand is hungry too.
+K: The innkeeper wants to hear your tales, sir. The travellers pay to listen to them.
+V: Tell the innkeeper a story; he will feed you all week. Everyone wants to hear about you.
+B: Tell the innkeeper what you killed. He will give you ale for every head.
+K: Tracks in the sand go to the ruins, and none come back. The merchants avoid them.
+V: Footprints lead into the ruins. None lead out. Whatever went in is still there.
+B: Tracks go into the ruins and do not come out. Go and follow them out.
+K: The crossroads gallows has been taken down. The steward's justice does not reach Hampton any more.
+V: No one hangs at the crossroads now. The steward's men stopped coming.
+B: The steward's men left Hampton. Nobody misses them. Nobody misses you either. That is a joke.
+K: The tinker who saw the shining city has gone back to look for it. Nobody expects him back.
+V: The tinker went looking for his desert city. I hope he finds it.
+B: The tinker went into the desert. Drunk men are brave.
+
+@hampton 2
+K: The ruins glow at night now, sir knight. Green, like a sick moon.
+V: The desert ruins shine green at night. The caravans will not go anywhere near them.
+B: The ruins glow green. Things that glow green are never good. Break them.
+K: The dead came up the Ganestor road last week. A whole column, in old armour.
+V: An army of the dead marched past Hampton in the night. Old armour, old banners.
+B: Dead soldiers marched past. They did not stop. Something calls them east.
+K: The caravans have stopped, sir. Hampton is dying without them.
+V: No caravans. No trade. The inn is empty except for the brave and the drunk.
+B: No caravans. No gold. If you want to be paid, kill whatever stops them.
+K: The innkeeper keeps a sword behind the bar now. He was a soldier once.
+V: The innkeeper took his old sword down from the wall. He used to fight; he is ready to again.
+B: The innkeeper has his sword out. He used to fight barbarians. He is glad you are on our side.
+K: The well by the east gate tastes of salt now. The desert is in the water.
+V: The sweet well has turned salt. The desert has won that battle.
+B: The well went salty. Drink ale. That is what I do.
+K: Everyone here says you are the one to end it. No pressure, sir knight.
+V: The whole crossroads is waiting for you to do something about the ruins, lady.
+B: Hampton says you will save us. Hampton has been wrong before.
+
+@hampton 3
+K: The ruins have gone dark again, sir. The light has gone somewhere else. Somewhere north.
+V: The green light left the ruins and went north. Whatever it was, it is gathering.
+B: The ruins are dark. The thing in them left. It went to where you are going.
+K: The dead stopped marching through. The last ones turned north at the crossroads.
+V: The dead have gone north. All of them. They are going to the same place you are.
+B: The dead went north. You will meet them there. Take a big axe.
+K: The caravan masters will forgive your debts forever if you clear the roads, sir knight.
+V: The caravans will carry you anywhere for free, lady, once this is over.
+B: The caravans owe you. Make them pay in ale.
+K: Hampton's militia will march if you lead them, sir. All twelve of them.
+V: Our militia would follow you, lady. They are farmers, but they are stubborn farmers.
+B: Our militia would follow a barbarian. I never thought I would say that.
+K: When it is over, sir knight, there will be a feast at the crossroads. Every road will come.
+V: There will be a feast here when you return, lady. The biggest since the King left.
+B: When you come back, there will be a feast. You can eat the whole pig.
+K: The crossroads waits for you, sir. Every road leads back here, after all.
+V: Every road in the kingdom leads back to Hampton. Make sure yours does.
+B: All roads come back here. Come back.
+
+@ganestor 0
+K: Ganestor's walls are the strongest in the realm, sir knight. The lord here does not trust the steward.
+V: Welcome to Ganestor, lady. The lord keeps his own soldiers and his own counsel.
+B: Ganestor has walls. Good walls. Your people never got past them.
+K: The lord of Ganestor fought beside the King in the Ten Year War. He still wears the King's colours.
+V: Our lord was the King's friend. He sends riders to find him every spring.
+B: Our lord fought your people for ten years. He might shake your hand. He might not.
+K: The lake by the town is deep and cold, sir. Fishermen whisper about something that lives at the bottom.
+V: The great lake has a bottom no line has found. The children dare each other to swim it.
+B: The lake is deep. Something lives in it. Something old. Do not fish there.
+K: The fortress keep has a library, sir knight. The scholars there study the old kings.
+V: There are books in the keep older than the kingdom. The scholars would love to meet a northerner.
+B: There are books in the keep. You do not read, I suppose. Scholars would talk to you anyway.
+K: The road from Hampton is long, but the inn here is worth it. The beds are real feather.
+V: Rest well at our inn, lady. Feather beds. The north has nothing like it.
+B: Feather beds at the inn. You will think you are dead and in your hall of heroes.
+K: The mountains to the east hold mines of silver, sir. Ganestor grew rich on them.
+V: Silver from the eastern mines built this town. The miners are tough folk.
+B: Silver mines in the mountains. Rich town. Do not get ideas.
+
+@ganestor 1
+K: The lord's riders came back from the north, sir knight. Fewer than went.
+V: Our lord's riders were attacked on the Temple road. Only three came home.
+B: The lord's riders were ambushed. Not by barbarians. Something worse.
+K: The silver mines are quiet. The miners heard voices in the deep veins.
+V: The miners will not dig deeper. They hear voices in the rock.
+B: Voices in the mines. Go and talk to them. You are good at loud conversations.
+K: The lord of Ganestor has heard of you, sir knight. He would like to meet the King's knight.
+V: The lord wants to meet the shield-maiden everyone speaks of. That is an honour; he meets no one.
+B: The lord asked about the barbarian who fights for the realm. He did not believe it either.
+K: The scholars found something in the old books. A prophecy about the King's return.
+V: The scholars are excited about an old prophecy. Something about a hand from the north.
+B: The scholars found a prophecy. It mentions a northman. They looked at you very hard.
+K: Beasts from the lake took two sheep and a fisherman. The lord has posted guards on the shore.
+V: Something came out of the lake at night. The lord put soldiers on the shore.
+B: The lake beast took a fisherman. Find it. Hit it. Hard.
+K: Refugees come from the desert every day, sir. The town is full.
+V: People flee the desert. Ganestor takes them in, but there is little room left.
+B: Desert folk come here. Our lord feeds them. He is a good man.
+
+@ganestor 2
+K: The dead have been seen at the walls, sir knight. They do not attack. They only stand and stare.
+V: The dead stand outside the walls every night. They watch the keep. What do they want?
+B: The dead watch our walls. They are waiting for something. Make them wait forever.
+K: The lord rides north tomorrow with his best men. He asks if you will ride with him.
+V: The lord is going to the Temple with his knights. He would welcome your sword, lady.
+B: The lord marches north. He asked for you, barbarian. Remember that.
+K: The scholars decoded the prophecy, sir. It names the Temple of Zangor.
+V: The prophecy points to the Temple. Everything points to the Temple now.
+B: The scholars say: the Temple. Everyone says the Temple. Go to the Temple.
+K: The mines have been sealed, sir. Whatever was speaking in the rock is coming out.
+V: The miners sealed the deepest shaft. Something was climbing toward them.
+B: They sealed the mine. Something was climbing out. You could unseal it. For fun.
+K: The lake is boiling at its centre, sir knight. No fire. No reason.
+V: The great lake bubbles in the middle. The water is warm. That is not natural.
+B: The lake boils. Something underneath is angry. Join the club.
+K: Every soldier in Ganestor knows your name, sir. They would follow you before their own captains.
+V: The soldiers here have a cheer for you, lady. It is mostly shouting your name.
+B: The soldiers call you "the northman who fights for us". It is the highest praise they have.
+
+@ganestor 3
+K: The lord has not returned, sir knight. Only his horse, and his banner, torn.
+V: The lord's horse came back without him. The whole town is in mourning, or in hope.
+B: The lord's horse came home without him. Find him. Or avenge him.
+K: The dead have gone from the walls, sir. All at once, at midnight, northward.
+V: The dead left the walls. They walked north in a long line, without a sound.
+B: The dead left. They went north. They are going to the same place you are.
+K: The scholars say the prophecy ends with you, sir knight. They do not say how.
+V: The prophecy ends with a woman of the north, the scholars say. They will not say more.
+B: The prophecy ends with a northman, they say. They are scared of what that means.
+K: The lake has gone still and cold again. Whatever lived there has left.
+V: The lake is calm. Its creature has gone to join the darkness.
+B: The lake is quiet. The beast left. You will meet it somewhere.
+K: Ganestor's walls will hold, sir. Go and do what must be done.
+V: The walls will hold, lady. Go. We will keep the town until you come back.
+B: Go. We will hold the walls. You hold whatever you have to hold.
+K: When you return, sir knight, Ganestor will open its gates and its treasury.
+V: When you come back, lady, our silver will be yours. All of it.
+B: Come back, northman. We will melt silver into a statue of you. An ugly one.
+
+@country 0
+K: Good day, sir knight. Not many of your kind come down the country roads any more.
+V: A traveller on the old road! Are you lost, lady, or looking for trouble?
+B: A barbarian on my road. Please do not burn the hay. I need the hay.
+K: The harvest is thin this year, sir. Too many hands went to war and never came home.
+V: Half the farms lie empty. The war took the young ones. The old ones work.
+B: Your war took my sons. I do not blame you, northman. I blame war.
+K: The road signs have been turned around, sir. Someone wants travellers lost.
+V: Someone turns the signposts at night. Follow the sun, not the signs.
+B: The signposts lie. Follow your nose. You look like you do that anyway.
+K: The old hut by the forest has a light at night. No one has lived there for years.
+V: There is a light in the empty hut by the woods. Probably a hermit. Probably.
+B: The empty hut has a light. Go and say hello. Loudly.
+K: The crater by the road was made by a falling star, sir, before my grandfather was born.
+V: A star fell there once. The grass will not grow in it. The sheep will not graze near it.
+B: The fallen star crater. Some say there is still star-iron in it. Dig, if you like.
+K: My cows give sour milk when the wind blows from the north. Some say it is a curse.
+V: Sour milk when the north wind blows. My mother called it the cold breath. Is it yours?
+B: The north wind sours my milk. Your people bring bad wind. Joking. Mostly.
+
+@country 1
+K: Wolves took three of my sheep, sir knight. Big wolves. Bigger every year.
+V: The wolves are bold. They came up to my door. Will you hunt them, lady?
+B: Wolves. Big ones. Eat them if you like. I hear your people do.
+K: Travellers on the road say a knight is cleaning out the brigands. Bless you, sir.
+V: The road is safer than last year. Folk say a northern woman did that. Was it you?
+B: The road is safer. They say a barbarian did it. The world is upside down.
+K: There are orcs in the hills now, sir. They used to stay in the mountains.
+V: Orcs on the hills. They watch the farms. I keep a pitchfork by the door.
+B: Orcs in the hills. Go and remind them where the mountains are.
+K: The old hermit in the woods gives good advice, sir, if you can find him.
+V: The hermit in the woods knows things. Bring him bread; he likes bread.
+B: The hermit knows things. He also bites. Be polite.
+K: The farmers are digging pits around their fields. Something walks through the crops at night.
+V: Something walks the fields at night. It leaves no tracks, but the wheat bends.
+B: Something walks the fields. Not you, I hope. You have big feet.
+K: The roadside shrine was broken. Someone smashed the King's statue.
+V: The King's statue at the crossroads was smashed. Who would do such a thing?
+B: Someone smashed the King's statue. Not me. I would have smashed it better.
+
+@country 2
+K: The dead walk the roads at night, sir knight. We bar our doors and pray.
+V: Skeletons on the road at dusk. I saw one, lady. It looked at me and kept walking.
+B: The dead walk here. They do not eat. That is the only good thing about them.
+K: My neighbour's farm is empty. The family is gone, the table still laid.
+V: The farm over the hill is empty. Food on the table, fire still warm. No one.
+B: My neighbours vanished. Find who took them, northman. Please.
+K: The crops died in a single night, sir. Grey, like ash.
+V: The wheat turned grey overnight. The whole valley. We will starve this winter.
+B: Grey crops. No harvest. If you see whoever did this, hit them for me.
+K: The hermit in the woods is gone. His hut is burned.
+V: Someone burned the hermit's hut. He knew too much, maybe.
+B: The hermit's hut is ash. He bit someone who bit back.
+K: Travellers say your name like a prayer, sir. Do not let them down.
+V: People pray for you on the roads, lady. A shield-maiden for a shield.
+B: Even out here they speak of you. A barbarian for a saint. Who would have thought.
+K: The crater by the road glows at night now, sir. Faintly. Like a coal.
+V: The old star crater glows. The star is waking, the children say.
+B: The crater glows. Maybe the star wants to fall again.
+
+@country 3
+K: The roads are empty, sir knight. Everyone has gone to the towns behind the walls.
+V: Everyone has fled to the walled towns. Only fools and heroes walk the roads now.
+B: Only you and me on the road, northman. Which of us is the fool?
+K: The sky is red in the north at night. Like a great fire, but no smoke.
+V: The northern sky burns at night. Whatever is there, it is waiting.
+B: The north burns. Your homeland? No. Something worse.
+K: My son went to fight. If you see him, sir, tell him his mother waits.
+V: My daughter took her father's spear and went north. Look for her, lady. Please.
+B: My boy went north to fight. Tell him to come home. Tell him I said so.
+K: The animals have gone quiet, sir. No birds. No dogs barking. Nothing.
+V: No birds sing. The world is holding its breath, lady.
+B: Even the crows are silent. They know something.
+K: When the King returns, sir, I will plant the field again. Will he return?
+V: When this is over, I will plant again. Promise me it will be over.
+B: When it is over, I will plant my field again. Make it be over.
+K: Go with honour, sir knight. The whole countryside goes with you.
+V: Go, shield-maiden. The roads will remember your footsteps.
+B: Go, barbarian. Even farmers believe in you now.

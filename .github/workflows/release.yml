@@ -1,0 +1,86 @@
+# The downloads: one file each for Windows, macOS and Linux, holding none of the original game
+# (port.pak and the soundfont are carried inside; SDL2 is built in). A tag v* makes a GitHub release
+# with them; "Run workflow" just builds them (as artifacts).
+name: downloads
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev \
+            libxss-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl1-mesa-dev libgl1-mesa-dev \
+            libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libibus-1.0-dev
+      - run: cmake -S . -B out -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON
+      - run: cmake --build out -j4
+      - run: |
+          mkdir -p pkg/TimesOfLoreLucid
+          cp out/bin/times-of-lore pkg/TimesOfLoreLucid/TimesOfLoreLucid
+          strip pkg/TimesOfLoreLucid/TimesOfLoreLucid
+          cp tools/release-readme.txt pkg/TimesOfLoreLucid/README.txt
+          tar -C pkg -czf TimesOfLoreLucid-linux-x86_64.tar.gz TimesOfLoreLucid
+      - uses: actions/upload-artifact@v4
+        with: {name: linux, path: TimesOfLoreLucid-linux-x86_64.tar.gz}
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run: {shell: 'msys2 {0}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-python
+      - run: cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON
+      - run: cmake --build out
+      - run: |
+          cp out/bin/TimesOfLoreLucid.exe TimesOfLoreLucid.exe
+          strip TimesOfLoreLucid.exe
+          objdump -p TimesOfLoreLucid.exe | grep "DLL Name"
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: TimesOfLoreLucid.exe}
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B out -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+      - run: cmake --build out -j4
+      - run: |
+          APP="out/bin/Times of Lore Lucid.app"
+          codesign --force --deep -s - "$APP"
+          lipo -info "$APP/Contents/MacOS/Times of Lore Lucid"
+          ditto -c -k --keepParent "$APP" TimesOfLoreLucid-macos.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: macos, path: TimesOfLoreLucid-macos.zip}
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {merge-multiple: true}
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            TimesOfLoreLucid.exe
+            TimesOfLoreLucid-macos.zip
+            TimesOfLoreLucid-linux-x86_64.tar.gz
+          body: |
+            **Times of Lore Lucid**: a new engine for *Times of Lore* (Origin Systems, 1988). It holds none of the original game: the first time it starts, choose your own copy of the DOS version (the folder with LORE.EXE in it, or the zip it came in). It is read once, on your computer, and remembered. Your files are never sent anywhere.
+
+            - **Windows:** `TimesOfLoreLucid.exe`. Just run it. (Windows may say it doesn't know the publisher: More info, then Run anyway.)
+            - **macOS:** `TimesOfLoreLucid-macos.zip`. Unzip, then right-click the app and choose Open the first time (it isn't signed with an Apple developer certificate). Apple Silicon and Intel.
+            - **Linux:** `TimesOfLoreLucid-linux-x86_64.tar.gz`. Unpack and run `TimesOfLoreLucid`.
+
+            Don't have the game? It isn't sold any more: https://www.myabandonware.com/game/times-of-lore-jg
+
+            Play in your browser instead: https://72.167.37.133/lore/
+
+            Not affiliated with or endorsed by the owners of Times of Lore.

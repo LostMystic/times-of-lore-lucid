@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<title>Times of Lore Lucid</title>
+<!-- The page around the WebAssembly build. It reads version.json first and loads the game's
+     files tagged with that version (?v=...), so a browser never runs a stale mix of old and new
+     files. Every 5 minutes, and when the tab gets focus, it reads version.json again; if the
+     server has a newer one, the game says "New update" and its Exit leads to exit.html
+     (installed and server versions, What's new, Update now, Start the game). Saves live in
+     IndexedDB (/save). -->
+<style>
+  :root { --gold: #d8b048; --fg: #e8dcc0; --dim: #8a8070; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; outline: none; }
+  #gate { position: fixed; inset: 0; display: grid; place-items: center; background: #000;
+          color: var(--fg); font: 16px Georgia, serif; text-align: center; }
+  #gate h1 { color: var(--gold); font-weight: normal; letter-spacing: .1em; }
+  #bar { width: min(360px, 70vw); height: 8px; border: 1px solid var(--gold); margin: 16px auto; }
+  #bar div { height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+  #play { display: none; margin-top: 12px; font: 16px Georgia, serif; background: var(--gold); color: #000;
+          border: 0; padding: 9px 26px; cursor: pointer; }
+  #gate.ready #play { display: inline-block; }
+  #gate.ready #bar { display: none; }
+  #ver { color: var(--dim); font-size: 12px; }
+  #err { color: #e87060; white-space: pre-wrap; max-width: 560px; margin: 8px auto; }
+  #own { display: none; max-width: 560px; margin: 0 auto; line-height: 1.5; }
+  #gate.ask #own { display: block; }
+  #gate.ask #bar, #gate.ask #status { display: none; }
+  #own label { display: inline-block; margin: 10px 6px 4px; font: 16px Georgia, serif; background: var(--gold);
+               color: #000; padding: 9px 22px; cursor: pointer; }
+  #own label.alt { background: none; color: var(--gold); border: 1px solid var(--gold); }
+  #own input { display: none; }
+  #own small, #forget { color: var(--dim); font-size: 13px; }
+  a { color: var(--gold); }
+  #forget { display: none; background: none; border: 0; text-decoration: underline; cursor: pointer; font-family: Georgia, serif; }
+  #gate.ready #forget { display: inline; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<div id="gate">
+  <div>
+    <h1>Times of Lore Lucid</h1>
+    <div id="status">Loading...</div>
+    <div id="bar"><div></div></div>
+    <div id="own">
+      <p>This is a new engine for <i>Times of Lore</i> (Origin Systems, 1988). It holds none of the
+         original game: it plays with <b>your own copy</b> of the DOS version, the folder with
+         <b>LORE.EXE</b> in it (about 320 KB, some 70 files), or the zip it came in.</p>
+      <label for="gamedir">Choose your game folder</label>
+      <label for="gamezip" class="alt">Or choose its zip or files</label>
+      <input type="file" id="gamedir" webkitdirectory multiple>
+      <input type="file" id="gamezip" multiple accept=".zip,.exe,.dat,.16,.m,.tol,.ch,.pcs,.jpg,.jpeg,.png">
+      <p><small>Your files stay in this browser: they are read here, kept here so you are not asked
+         again, and never sent anywhere.<br>No copy? <a href="https://www.myabandonware.com/game/times-of-lore-jg"
+         target="_blank" rel="noopener">Get the original game</a>.</small></p>
+    </div>
+    <button id="play">Enter Albareth</button>
+    <p style="color:var(--dim);font-size:13px">WASD / arrows move &middot; Space fight &middot; E talk or enter &middot; I pack &middot; F5 save</p>
+    <p id="ver"></p>
+    <p id="err"></p>
+    <button id="forget" title="Takes the game's files out of this browser; your saved games stay">Forget my game files</button>
+  </div>
+</div>
+<script>
+  const gate = document.getElementById('gate'), statusEl = document.getElementById('status');
+  const bar = document.querySelector('#bar div');
+  const showErr = t => { document.getElementById('err').textContent = t; };
+  let manifest = null;
+
+  async function readManifest() {
+    const r = await fetch('version.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('version.json: ' + r.status);
+    return r.json();
+  }
+
+  // A newer version on the server? The game shows it (and keeps running the one it has).
+  async function checkForUpdate() {
+    if (!manifest || Module.tolUpdateReady) return;
+    try {
+      const m = await readManifest();
+      if (m.version !== manifest.version) Module.tolUpdateReady = true;
+    } catch (e) { /* offline for a moment */ }
+  }
+
+  function syncSaves(done) {
+    try { FS.syncfs(false, () => done && done()); } catch (e) { done && done(); }
+  }
+
+  var Module = {
+    canvas: document.getElementById('canvas'),
+    noInitialRun: true,
+    print: t => console.log(t),
+    printErr: t => console.warn(t),
+    setStatus: t => {
+      const m = /\((\d+(?:\.\d+)?)\/(\d+)\)/.exec(t || '');
+      if (m) bar.style.width = (100 * m[1] / m[2]) + '%';
+      if (t) statusEl.textContent = t.replace(/\s*\(.*\)$/, '');
+    },
+    locateFile: p => p + (manifest ? '?v=' + manifest.version : ''),
+    tolExit() {  // the title menu's Exit: save to the browser, then go to the update page
+      const go = () => { location.href = 'exit.html'; };
+      syncSaves(go);
+      setTimeout(go, 1500);
+    },
+    onRuntimeInitialized() {
+      // The saved files first (IndexedDB, /save): the game's own files, made from the player's
+      // copy (lore.pak), live there too. Without them, ask for the copy.
+      try { FS.mkdir('/save'); } catch (e) {}
+      try { FS.mount(IDBFS, {}, '/save'); } catch (e) {}
+      Module.tolMounted = true;
+      FS.syncfs(true, () => {
+        if (FS.analyzePath('/save/lore.pak').exists) ready();
+        else gate.classList.add('ask');
+      });
+    },
+    onAbort: what => showErr('The game stopped: ' + what),
+  };
+
+  // The player's chosen files go into the browser's own memory (/game), the engine reads them
+  // into lore.pak (src/importer.inc: it checks every file is there and the version is right),
+  // and only that is kept, in this browser. Nothing is uploaded.
+  let importing = false;
+  async function useFiles(list) {
+    if (importing) return;
+    importing = true;
+    try { await importFiles(list); } finally { importing = false; }
+  }
+  async function importFiles(list) {
+    showErr('');
+    const files = Array.from(list || []);
+    if (!files.length) return;
+    gate.classList.remove('ask');
+    statusEl.style.display = 'block';
+    statusEl.textContent = 'Reading your game files...';
+    try {
+      try { FS.mkdir('/game'); } catch (e) {}
+      let n = 0;
+      for (const f of files) {
+        if (f.size > 64 * 1024 * 1024) continue;
+        const rel = (f.webkitRelativePath || f.name).split('/').filter(p => p && p !== '..');
+        let dir = '/game';
+        for (const part of rel.slice(0, -1)) { dir += '/' + part; try { FS.mkdir(dir); } catch (e) {} }
+        FS.writeFile(dir + '/' + rel[rel.length - 1], new Uint8Array(await f.arrayBuffer()));
+        n++;
+      }
+      const err = n ? Module.ccall('tol_import', 'string', ['string'], ['/game']) : 'Those were all too big to be the game.';
+      removeTree('/game');
+      if (err) { showErr(err); gate.classList.add('ask'); statusEl.style.display = ''; return; }
+      FS.syncfs(false, () => ready());
+    } catch (e) {
+      removeTree('/game');
+      showErr('Could not read those files: ' + (e && (e.message || e.code || e.errno) || e));
+      gate.classList.add('ask');
+    }
+  }
+  function removeTree(p) {
+    try {
+      for (const n of FS.readdir(p)) {
+        if (n === '.' || n === '..') continue;
+        const q = p + '/' + n;
+        if (FS.isDir(FS.stat(q).mode)) removeTree(q); else FS.unlink(q);
+      }
+      FS.rmdir(p);
+    } catch (e) {}
+  }
+  document.getElementById('gamedir').onchange = e => useFiles(e.target.files);
+  document.getElementById('gamezip').onchange = e => useFiles(e.target.files);
+  document.getElementById('forget').onclick = () => {
+    if (!confirm('Take the game\'s files out of this browser? Your saved games stay. You will be asked for your copy again.')) return;
+    try { FS.unlink('/save/lore.pak'); } catch (e) {}
+    FS.syncfs(false, () => location.reload());
+  };
+
+  function ready() {
+      statusEl.style.display = '';
+      statusEl.textContent = 'Ready';
+      gate.classList.add('ready');
+      const start = () => {
+        if (!gate.isConnected) return;
+        gate.remove();
+        Module.canvas.focus();
+        if (manifest) try { localStorage.setItem('tol_version', JSON.stringify({ version: manifest.version, built: manifest.built })); } catch (e) { }
+        Module.callMain([]);
+      };
+      document.getElementById('play').onclick = start;
+      addEventListener('keydown', function once(e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        removeEventListener('keydown', once, true);
+        e.preventDefault();
+        start();
+      }, true);
+  }
+
+  (async () => {
+    try {
+      manifest = await readManifest();
+      Module.tolVersion = manifest.version;
+      document.getElementById('ver').textContent = 'Version ' + manifest.version + ' (' + manifest.built + ')';
+    } catch (e) {
+      console.warn('no version.json; loading without version tags', e);
+    }
+    setInterval(checkForUpdate, 5 * 60 * 1000);
+    addEventListener('focus', checkForUpdate);
+    const s = document.createElement('script');
+    s.src = Module.locateFile('times-of-lore.js');
+    s.onerror = () => showErr('Could not load the game. Reload the page to try again.');
+    document.body.appendChild(s);
+  })();
+
+  addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'F5', 'F9'].includes(e.code) && !gate.isConnected) e.preventDefault();
+  });
+  addEventListener('visibilitychange', () => { if (document.hidden && typeof FS !== 'undefined') syncSaves(); });
+</script>
+<!-- Emscripten requires this placeholder; the script above loads times-of-lore.js?v=<version>
+     itself, so the plain tag Emscripten writes here stays commented out: {{{ SCRIPT }}} -->
+</body>
+</html>

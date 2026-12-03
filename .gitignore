@@ -1,0 +1,25 @@
+# Nothing of the original game is ever committed: no extracted assets, no paks made from it,
+# no scans or manuals. (The game builds its data from the player's own copy: src/importer.inc.)
+/assets/
+/assets.pak
+/port.pak
+/lore.pak
+*.pak
+/TimesOfLore_Map.jpg
+/docs/*.pdf
+*.pdf
+# Builds and test output
+/build*/
+/dist/
+*.ppm
+__pycache__/
+# The player's own: saves, settings, map edits in progress (the repository keeps data/release-mapedits.txt)
+*.sav
+settings.txt
+/mapedits*.txt
+/data/mapedits.txt
+/data/mapedits-backups/
+# The full soundfont (31 MB): soundfonts/tol-music.sf2, cut from it, is what the game uses
+/soundfonts/GeneralUser-GS.sf2
+# Where your copy of the game is, for build.sh
+/.gamepath

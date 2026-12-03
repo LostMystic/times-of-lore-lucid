@@ -1,0 +1,116 @@
+# Shown on the Exit page ("What's new"), newest first. One line each.
+2026-12-03: The game now holds none of the original: the first time it starts it asks for your own copy of Times of Lore (the DOS folder with LORE.EXE, or its zip), builds its data from it on your computer or in your browser, and starts straight away from then on. Your files are never sent anywhere; the browser page has Forget my game files. Without the boxed paper map, the map screen draws the world itself.
+2026-12-01: The new places are all drawn from above now, as the rest of the game is: the lighthouse and the green dragon's tower are castle towers (the lighthouse with a great lamp on its roof); the ship lies along the wharf, her deck, rail and masts seen from above; the mad apprentice's tower is now stairs going down in a ruin; the dungeons have the game's own stairs; new cauldrons, bookshelves, huts, tents, wells, carts and more. The great doors: the north gate set deep in its wall, the south doors lying in the slope.
+2026-12-01: Map editor warp (G) fixed: no more black screen, the south of the map works, and onto a building it takes you inside rather than onto the roof.
+2026-11-30: The stone circle's glade now clears whole trees, not square chunks; the dungeon entrances can be seen (a pit with a ladder, a timbered mine, a cave mouth with a lantern); the great doors north and south have new art, chained and padlocked. Map editor: G warps the hero to the pointer.
+2026-11-30: Thrown daggers do 3 damage and arrows 5 (the axe still 9).
+2026-11-30: Local co-op: press Start on a second or third controller to join as one of the other heroes. The screen splits, each with their own bag, gold and boots; a joined player's Start menu has Drop out. Only the first player carries the tale.
+2026-11-30: 32 points of interest are built: twelve encounters in the Dark Forest (a raven, a wisp, a humming stone circle, bear traps, an orc hole...), the Gypsy, the witch, fishermen, a bandit camp, graveyards, a battlefield, a lighthouse, a ship, great doors north and south, and five new dungeons - among them the green dragon's tower, five levels down. New: the bow and arrows, a fish, sea monsters.
+2026-11-29: The mouse works in every menu: point at a line to select it, click to choose (the pause menu, the bag, Settings, saved journeys, replies, the title and more). Click < or > to change a setting; right-click goes back.
+2026-11-29: The Credits page says where this patch is hosted, with links to its page on EverGamer and to evergamer.com for more games and mods like it (click to open).
+2026-11-29: The thrown dagger and the magic axe strike half as hard, and the magic axe and the boots now cost twice as much (190 and 154 gold).
+2026-11-29: Map editor: tool 6 marks points of interest - a pin with an id and a note of what is meant to go there; click one to change or delete it. (The cave floor and rock tools are gone; paint caves with the cave tiles.)
+2026-11-29: The Enchanted Forest has three new secrets in its quiet nooks: a shy brownie who mends things left with him, a magic pool that grants a wish for 25 gold, and a unicorn that will not let you near.
+2026-11-29: No more peasants wandering about inside the dragon's and the giant's lairs.
+2026-11-29: Underground (the deeps, the lairs, Irial's realm) the view zooms out no further than twice the original's distance and stops at the place's edges: nothing beyond it shows.
+2026-11-29: Everything runs at half the pace again: the new Normal is a quarter of the original's speed (Debug, Game speed: Double, or Quadruple for the original's).
+2026-11-29: The wizard's tower works as in the original: its stairs take you out of this world to Irial's throne among the stars, and the stairs there bring you back.
+2026-11-29: The axe is never lost: if it lies anywhere for 30 seconds once it is yours, it flies back to you.
+2026-11-29: The red potion (five draughts) now quickens you for a minute: 20% faster on your feet and with the sword, instead of a lurch forward.
+2026-11-29: You can walk back out of the dragon's and the giant's caves through their daylight openings (the doorway was too narrow to reach).
+2026-11-29: Each hero takes to the boots differently: the Valkyrie runs twice as fast, the Barbarian 1.8 times, the Knight 1.5 times. The Valkyrie also has a keen eye: monsters she slays leave something behind one time in ten more often.
+2026-11-29: A little icon for the browser tab and the game window: the logo's golden L on carved stone.
+2026-11-29: Fixed: the browser always uses the newest map edits (its own saves or the game's), so the Dragon's and Giant's Lairs, and the giant's cave mouth, are there.
+2026-11-29: Gossip in Ganestor walks you through getting into the Warden's castle: the serf who knows the secret way, Barton, then Smitty and his cellar.
+2026-11-29: Fixed: townsfolk with daily routines (Barton and others) no longer blink in and out - they stay where their day takes them.
+2026-11-29: The desert has dust storms: walk in and the dust closes from the edges until you see only a few paces, the view draws in, and your map is no use. Fog lies thick round the Grey Abbot's temple.
+2026-11-29: Levers and sealed doors show a prompt when you are near: press the action button to pull or open them.
+2026-11-29: The world moves at half its old pace - you, the creatures, their animations, the water and the clock - so the boots feel quick rather than frantic. (Debug, Game speed: Double gives the old pace.)
+2026-11-29: Rumours catch up with you: start telling of the magic boots, the axe, the travelling scroll, the giant or the dragon, and folk notice you already have it - or did it.
+2026-11-29: Fixed: the boots work - put them on (Use) and you run twice as fast, as in the original; Use again takes them off. Thrown weapons no longer slow down while you wear them.
+2026-11-29: Your bag holds 30 things (was 9) and its list scrolls. When something won't fit - food when you have 9 rations, or a full bag - you are told why.
+2026-11-29: Fixed: villagers' hints now point to Ganestor, Lankwell and Hampton too (they never did), and asking them about anything can bring the hint.
+2026-11-29: Ask the Regent about the High King and he answers in his own words.
+2026-11-29: When someone asks you a question, the only replies are Yes and No until you answer; then the usual choices come back.
+2026-11-29: People notice what you've done: the woodsman thanks you once the orc chieftain falls, Ganestor's folk once the Tablet is home, and others after the assassin, the Prince, the Lyche, the giant and the dragon - and they stop talking about the old trouble.
+2026-11-29: Fixed: after a night at an inn you wake beside a bed on a spot you can always walk away from.
+2026-11-28: Two new dungeons: the Dragon's Lair (through the dragon's cave) and the Giant's Lair (through the giant's cave, east of Rhyder) - winding caves of skeletons and wraiths, and of orcs, each with a purse near the way in and a treasure hoard and a scroll of town warp at the end.
+2026-11-28: World music: inns, the tavern, the castles, the temple, the prison and dungeons now have the game's own tunes (Settings, World music). Settings also has a music test for all 11 tunes.
+2026-11-28: Fixed: Better instruments now take effect as soon as the game loads.
+2026-11-28: Glide is gone. Pause is now P. The map editor and cheats moved to a Debug menu (F10) that only exists in your own copy.
+2026-11-28: Map editor: F1 (or Back) lists every control with its key and button; music areas (9) give places a tune of your own.
+2026-11-28: The giant: a huge blue orc in the cave east of Rhyder, as strong as the dragon, striking three times as hard. Slay it for its pelt - and once you have the friar's holy water, he will bless it: your blows land half again as hard.
+2026-11-28: Map edits: the newest edits file is used (mapedits01.txt in the project folder, say), and the editor saves back into it.
+2026-11-28: Gossip: one villager in five you chat with (or ask for rumours) tells you where the quest goes next - the town to head for, or in the right place, who to find and which way.
+2026-11-28: Map editor dungeons: label areas (7) with a dungeon's name, place its entrance and inside door (8), and walking onto either takes you through. Labelled areas are dark until you are inside, and dangerous.
+2026-11-28: A cave tile set: carve caves with 5 (floor) and 6 (rock) and the walls, corners and inner corners fit themselves; C picks single cave tiles, such as the exit with daylight.
+2026-11-28: The circlet is no longer used up: it rests three days, then works again. Skeletons and wraiths see you even when you are unseen.
+2026-11-28: Talking to someone who is waiting for something you carry (the urn, the Tablet, the confession, the note) offers "Give ..." at the end; say yes and it is handed over, as if you had offered it.
+2026-11-28: Ask villagers about something they don't know, and one in five will point you on: to the town where someone knows, or in the right town, to the very person and which way to go.
+2026-11-28: A night at the inn: the screen fades out, a short lullaby, and you wake beside a bed at dawn, rested.
+2026-11-28: Buying shows your gold and provisions before, the change, and after.
+2026-11-28: Map editor: your saved edits now load when the browser starts (they were read too early), an edits file such as mapedits01.txt is found in the project too, I imports a file, and , . (or the triggers) turn a block through the tiles that could stand there. Edges fit using the tiles the map itself puts side by side.
+2026-11-28: Item hints are subtler: only what you notice.
+2026-11-28: Healing has its own chime and a green glow rising round you; looking at magic things now gives a faint clue to what they do.
+2026-11-28: Fixed: the dungeons' pressure plates can be walked on (each goes off as you step on it), and their stairs up lead out again.
+2026-11-28: The dragon's head now reaches out of its cave on a long neck - further than an axe throw - bites with fire, and draws back. It never leaves the cave.
+2026-11-28: Night is darker. Sleeping people only show that they are asleep.
+2026-11-28: Map editor: zoom out to the whole world, gamepad controls, rectangles snap to the brush grid, painted land gets proper edges where it meets other land, the view stops at the world's edge, a backup of your edits on every save, R R to go back to the original map, and Settings, Map edits: Off to play on the untouched map.
+2026-11-28: Conversations: people speak only when you talk to them. What they have to say comes first, your replies below it - Yes and No first when they have asked you something - and the game stands still until you say Goodbye.
+2026-11-28: Enemies show only an Attack prompt (with who they are), never Talk or Examine.
+2026-11-28: The light changes all day long: rose at dawn, plain day, a warm afternoon, orange dusk and a blue night. (Settings: Time of day, to try it.)
+2026-11-28: A map editor (Settings, Map editor): paint terrain you pick up from the map (mountains, say) over large areas, and hide places like the dungeons in darkness until you are inside them.
+2026-11-28: Things on the ground glint so you can find them (the dagger lies in the woodsman's cabin, north of Eralan); saves from before the quest have their objects put back.
+2026-11-28: Fixed: buildings past a few empty slots were mixed up (the woodsman's cabin showed its roof inside). People no longer walk on roofs.
+2026-11-28: The tavern's lever opens real stairs into the tunnel, as in the original; the dungeons have their trap plates (bolts, sudden moves and opening walls); the temple's door opens with the white key.
+2026-11-28: Talking reads as in the original: what you say, then how they answer.
+2026-11-28: The quest, as the original runs it: people greet you, ask you things and chat as you come near; Talk offers small talk, questions about what you have learned (topics), yes and no, buying, and at inns lodging and food. Their words change as the tale moves on.
+2026-11-28: Gifts move the quest: the urn to the Prior, the Tablet to the Regent, the confession and the spy's note to the Warden; the castles open when they should. The Tablet answers one question.
+2026-11-28: Every object is where the original puts it, under its own name and description: the dagger lies in the woodsman's cabin, the axe is sold in Lankwell, the holy water by the friar, and so on. Use works for each: the circlet, boots, holy water, the sphere, the green scroll (travel), the red potion (dash).
+2026-11-28: The tavern's tunnel, the ruins and the blasted spot lead where they should; locked doors open with the right key.
+2026-11-28: Thrown weapons as in the original: the axe flies out and comes back to your hand; the dagger lands where it stops. Picking up the medallion ends the tale with the original's five closing pages.
+2026-11-28: The title menu has room for more: Start new game, Return to Times of Lore, Settings, Credits and Exit, all in the menu's own lettering; the Origin logo sits small at the top right.
+2026-11-28: Throwing: with nothing at sword's reach, Fight throws your axe (or, without one, your dagger); it lands where it stops, to be picked up again.
+2026-11-28: A spark flashes wherever a blow lands, on a creature or on you.
+2026-11-28: Eight save slots: Save and Load show each journey (who, health, score, where, when); a night at the inn and F5 save to the slot you last used, and Return to Times of Lore takes up your newest journey. An earlier save becomes slot 1.
+2026-11-28: Your health shows in the pause menu and the bag, and anything that changes it (a draught, a wound, a night at the inn) brings up the health bar with the change, e.g. +60.
+2026-11-28: People who sit, lean on the bar, work or keep a counter stay in their place instead of sliding about the room.
+2026-11-28: The townsfolk talk: some 500 things to say, by town and by how far your quest has gone (they hear the newest rumours), and they answer a Knight, a Valkyrie and a Barbarian each in their own way. Each keeps to what they said until the news changes.
+2026-11-28: Creatures appear just beyond what you can see (further out when you zoom out, and a few more when you can see more), and the people who live somewhere are there whenever it is in sight.
+2026-11-28: Creatures patrol, each kind its own way (skeletons shamble back and forth, beasts roam, wraiths circle, swarms flit, hooded ones stand guard, robed ones walk a round), slowly, until you come within an axe's throw; then they come for you.
+2026-11-28: The map (M) is the paper map that came with the game, with a marker showing roughly where you are.
+2026-11-28: Night falls: after dusk the land takes a soft blue cast, fading back at dawn.
+2026-11-28: Fixed: with modern controls you could get stuck the moment you stepped out of a building (the first inn included), and walking back in through a door threw you straight out again.
+2026-11-28: A modern interface (Settings, Interface: on by default): the world fills the screen, prompts float over people and things (talk, pick up, examine), a health bar shows when you are hurt, and Esc or Start opens a pause menu with your bag (use, drop, or offer to someone nearby), the map, settings, saving and loading. The original stone screen is still there (Interface: Original).
+2026-11-28: Doorways: you line up with them on your own, and can no longer get caught in one (leaving the first inn included).
+2026-11-28: The Valkyrie's skin is fair again.
+2026-11-28: Settings has drop-down lists, the original's glide, and two debug helps: Ghost (walk through walls) and Invincible.
+2026-11-28: The story pages are drawn exactly as in the original: the white page in its black-ruled frame with knotwork corners, each picture on black in its own place, the text in the original's proportional lettering flowing around it, and the black curtain between pages.
+2026-11-28: In the tavern the red hand picks your calling (Left/Right, Enter, or K, V, B), then their portrait and history.
+2026-11-28: The candle on the right burns down as your health falls, flame flickering, as in the original.
+2026-11-28: The game's sound effects are back: footsteps, swings and hits, wounds, deaths, bumping into walls, stairs, doors, picking up and dropping (Settings: Sounds).
+2026-11-28: The title's menu has the original's red hand; missiles are drawn with the original's arrows and bolts.
+2026-11-28: Modern controls (Settings, on by default): you move smoothly, stop the moment you let go and turn on the spot. Classic controls keep the original's step-by-step walking.
+2026-11-28: The game is drawn at 1280 x 800 (four times the original); the world window uses the full resolution, so zooming out keeps the detail.
+2026-11-28: Zoom goes from the original's size (closest) out to five times further.
+2026-11-28: The story's pictures sit on black, as in the original (the army scene's dark parts no longer show white).
+2026-11-28: You begin where the original begins: upstairs in the inn of the great western town.
+2026-11-28: Walking, doors, stairs and floors follow the original: step through a door to go in, take the stairs between floors, walk out over the threshold. The castles stay locked.
+2026-11-28: The townsfolk live where the original puts them and keep their daily rounds; wandering monsters and passers-by appear as in the original, more of them at night and as your score grows. Creatures chase, strike, retreat and die as in the original.
+2026-11-28: The eight stone buttons do what the original's do: talk, examine, inventory, pick up, drop, give, use, and options (score, save, load, pause, glide). The innkeeper offers a room (which saves your journey) and food.
+2026-11-28: Food, healing and the hours of the day run as in the original; your figure faces and steps the way the original's does, in its own colours.
+2026-11-28: Controls as in the original: arrow keys walk (glide keeps you going; F9 turns it off), Enter fights, Space opens the buttons, F1-F8 press them, F10 pauses. On a gamepad A fights and B opens the buttons.
+2026-11-28: The world is drawn as in the original: the land, coasts and rivers (with moving water), forests, desert, mountains, roads and walled towns, built from the game's own map tables. Houses show their roofs from outside and their rooms when you walk in. The map (M) shows the whole land.
+2026-11-28: The Knight, Valkyrie and Barbarian and the creatures are drawn without the dark-blue box around them.
+2026-11-28: The game screen is the original stone one: the world in its window, the sky picture for the time of day, messages on the parchment scroll, and the eight buttons (click them, press 1-8, or LB/RB and Y on a gamepad).
+2026-11-28: The story is told on white pages with knotwork corners, and you pick your calling with the arrow in the tavern, then see their portrait and history.
+2026-11-28: The title uses the original menu (Start new game / Return to Times of Lore). F2 opens Settings, Esc exits.
+2026-11-28: Music: the original AdLib tunes on the title, the story and choosing your calling. Settings (title menu, or F2 / Start in the game) chooses Original, Better instruments or Off, and the volume.
+2026-11-28: The opening story is told as in the original: eight pictures, each with its own tune and page of text.
+2026-11-28: Choose your calling with the original portraits of the Knight, the Valkyrie and the Barbarian, and their histories.
+2026-11-28: The game's own lettering is back, and the title's words are chipped out of the stone (with the sound of the chisel).
+2026-11-28: Gamepads work: left stick or D-pad to move, A fight, X talk or enter, Y pack, Back map, B rest, LB save, Start settings.
+2026-11-28: Zoom the world in and out: + and - keys, the mouse wheel, or the right stick.
+2026-11-28: Fixed: some of the story pictures were drawn slanted.
+2026-11-28: The title screen plays properly: the doors swing open, the logo is carved and coloured, then the menu appears below it. Any key skips ahead.
+2026-11-28: Updates: the game tells you when a newer version is on the server, and Exit on the title menu shows what's new and downloads it.
