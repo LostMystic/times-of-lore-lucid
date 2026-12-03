@@ -4,7 +4,7 @@
 # SDL2 built in. None of the original game is in it (port.pak is made from data/ alone).
 set -e
 cd "$(dirname "$0")/.."
-cmake -S . -B build-one -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON >/dev/null
+cmake -S . -B build-one -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=ON -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON >/dev/null
 cmake --build build-one -j"$(nproc)" >/dev/null
 rm -rf dist/TimesOfLoreLucid; mkdir -p dist/TimesOfLoreLucid
 cp build-one/bin/times-of-lore dist/TimesOfLoreLucid/TimesOfLoreLucid

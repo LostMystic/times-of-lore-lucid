@@ -151,6 +151,8 @@
       const err = n ? Module.ccall('tol_import', 'string', ['string'], ['/game']) : 'Those were all too big to be the game.';
       removeTree('/game');
       if (err) { showErr(err); gate.classList.add('ask'); statusEl.style.display = ''; return; }
+      // Ask the browser to keep this site's storage for good (not cleared when space runs low).
+      try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
       FS.syncfs(false, () => ready());
     } catch (e) {
       removeTree('/game');
@@ -178,7 +180,7 @@
 
   function ready() {
       statusEl.style.display = '';
-      statusEl.textContent = 'Ready';
+      statusEl.textContent = 'Ready: using your game files, kept in this browser only.';
       gate.classList.add('ready');
       const start = () => {
         if (!gate.isConnected) return;

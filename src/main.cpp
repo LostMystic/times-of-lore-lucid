@@ -104,8 +104,9 @@ static std::map<std::string, std::vector<std::string>> gStory;
 static Image* gCellImg = nullptr;  // CELLS.16: 640 cells of 8x8, 40 to a row
 static uint32_t gTick = 0;
 // The game's pace: everything in the world - you, the creatures, their animations, the water, the
-// clock - runs at this rate. Half the original's by default; Debug, Game speed: Double restores it.
+// clock - runs at this rate. A quarter of the original's by default; Settings, Game speed changes it.
 static float gGameSpeed = 0.25f;   // Normal: a quarter of the original's pace (Debug: Double, Quadruple = the original)
+static const char* SPEED_NAMES[3] = {"Normal", "Double", "Quadruple (original)"};
 static int speedLevel() { return gGameSpeed > 0.75f ? 2 : gGameSpeed > 0.375f ? 1 : 0; }
 static float gWorldAnim = 0;   // the world's own animation clock (frames at the game's pace)
 static bool gRun = true;
@@ -1342,30 +1343,13 @@ static void updateCurtain(float dt) {
 
 static std::string settingsPath() { return SAVE_DIR + "settings.txt"; }
 // ---- Debug (F10 in play): the map editor, ghost, invincible, the hour ----
-// Only in builds made for yourself: a release build (./web/build.sh release) leaves it out
-// altogether (TOL_DEBUG 0), and in the browser it opens only on a private address (this computer,
-// or a local network), never on a public site.
+// In every build, the browser's and the downloads' too (a build made with -DTOL_DEBUG=OFF leaves
+// it out altogether).
 #ifndef TOL_DEBUG
 #define TOL_DEBUG 1
 #endif
-static bool debugAllowed() {
-#if !TOL_DEBUG
-    return false;
-#elif defined(__EMSCRIPTEN__)
-    static int ok = -1;
-    if (ok < 0) ok = EM_ASM_INT({
-        var h = (location.hostname || '').toLowerCase();
-        if (location.protocol == 'file:' || h == '' || h == 'localhost' || h == '::1' || h == '[::1]' || h.endsWith('.local')) return 1;
-        var m = h.match(/^(\d+)\.(\d+)\.\d+\.\d+$/);
-        if (!m) return 0;
-        var a = Number(m[1]);
-        var b = Number(m[2]);
-        return (a == 127 || a == 10 || (a == 192 && b == 168) || (a == 172 && b >= 16 && b <= 31)) ? 1 : 0;
-    });
-    return ok == 1;
-#else
-    return true;
-#endif
+static bool debugAllowed() {   // (everywhere it is built in: the user's own wish, 2026-12-03)
+    return TOL_DEBUG != 0;
 }
 static bool gWorldMusic = true;     // Settings, World music: tunes for places (this port's own)
 static std::string gTestTune;       // Settings, Music test: the tune being tried
@@ -1384,7 +1368,7 @@ static void loadSettings() {
     int wm = 1;
     if (fscanf(f, " world %d", &wm) == 1) gWorldMusic = wm != 0;
     int fast = 0;
-    if (fscanf(f, " speed %d", &fast) == 1 && debugAllowed()) gGameSpeed = 0.25f * float(1 << std::max(0, std::min(2, fast)));
+    if (fscanf(f, " speed %d", &fast) == 1) gGameSpeed = 0.25f * float(1 << std::max(0, std::min(2, fast)));
     if (got >= 4) gSounds = fx != 0;
     if (got >= 8) { gModernUI = ui != 0; gGhost = gh != 0 && debugAllowed(); gInvincible = inv != 0 && debugAllowed(); }
     if (got >= 2) {
@@ -1608,7 +1592,7 @@ static void drawTitle() {
 
 // Settings, in the finer lettering so it all fits. Interface, Controls and Music are drop-down
 // lists (Enter opens one, Up/Down choose, Enter takes it); the rest change with Left/Right.
-static const int SET_N = 8;
+static const int SET_N = 9;
 static int gDropOpen = -1, gDropSel = 0;
 static int gTestSel = 0;
 static std::vector<std::string> dropChoices(int row) {
@@ -1659,8 +1643,9 @@ static void drawSettings() {
     std::string vals[SET_N] = {
         dropChoices(0)[dropValue(0)] + "  v", dropChoices(1)[dropValue(1)] + "  v", dropChoices(2)[dropValue(2)] + "  v",
         "< " + vol + " >", "< " + onoff(gSounds) + " >", "< " + onoff(gWorldMusic) + " >",
-        std::string(gTestTune.empty() ? "" : "(playing) ") + "< " + TUNE_NAMES[gTestSel] + " >", ""};
-    static const char* labels[SET_N] = {"Interface", "Controls", "Music", "Volume", "Sounds", "World music", "Music test", "Back"};
+        std::string(gTestTune.empty() ? "" : "(playing) ") + "< " + TUNE_NAMES[gTestSel] + " >",
+        std::string("< ") + SPEED_NAMES[speedLevel()] + " >", ""};
+    static const char* labels[SET_N] = {"Interface", "Controls", "Music", "Volume", "Sounds", "World music", "Music test", "Game speed", "Back"};
     static const char* help[SET_N] = {
         "Modern: the world fills the screen, with prompts and a pause menu (Esc). Original: the 1988 stone screen.",
         "Modern: smooth, you stop the moment you let go. Classic: a cell at a time, as in 1988.",
@@ -1669,10 +1654,11 @@ static void drawSettings() {
         "The game's own sounds: steps, blows, doors.",
         "Tunes for places: inns, taverns, castles, the temple, dungeons (and your own music areas). Off: silent, as in 1988.",
         "Left/Right: choose one of the game's 11 tunes. Enter: play it (again: stop).",
+        "Normal: a quarter of the original's pace. Double: half. Quadruple: the original's own speed.",
         "Enter or Esc: back."};
-    if (gDropOpen < 0) drawMenuPanel("Settings", SET_N, labels, vals, &gSetSel, 0x78, help[gSetSel], "Up/Down  Enter: open  Left/Right: change  Esc / right-click");
+    if (gDropOpen < 0) drawMenuPanel("Settings", SET_N, labels, vals, &gSetSel, 0xF8, help[gSetSel], "Up/Down  Enter: open  Left/Right: change  Esc / right-click");
     else {   // an open list takes the mouse: a click off it closes it
-        drawMenuPanel("Settings", SET_N, labels, vals, &gSetSel, 0x78, help[gSetSel], "Up/Down  Enter: open  Left/Right: change  Esc / right-click");
+        drawMenuPanel("Settings", SET_N, labels, vals, &gSetSel, 0xF8, help[gSetSel], "Up/Down  Enter: open  Left/Right: change  Esc / right-click");
         gHits.clear();
         hitRow(nullptr, 0, 0, 0, PW, PH, SDLK_ESCAPE, {}, false);
     }
@@ -1690,24 +1676,22 @@ static void drawSettings() {
 }
 // Debug (F10): only where debugAllowed().
 static int gDebugSel = 0;
-static const int DEBUG_N = 6;
+static const int DEBUG_N = 5;
 static void openDebug() {
     if (!debugAllowed()) return;
     gDebugBack = gState; gDebugSel = 0; gState = ST_DEBUG;
 }
 static void drawDebug() {
-    static const char* SPEEDS[3] = {"Normal", "Double", "Quadruple (original)"};
     auto onoff = [](bool b) { return std::string(b ? "On" : "Off"); };
     std::string vals[DEBUG_N] = {"Open", "< " + onoff(gGhost) + " >", "< " + onoff(gInvincible) + " >",
-                                 "< hour " + std::to_string(gHour) + " of 16 >", std::string("< ") + SPEEDS[speedLevel()] + " >", ""};
-    static const char* labels[DEBUG_N] = {"Map editor", "Ghost", "Invincible", "Time of day", "Game speed", "Back"};
+                                 "< hour " + std::to_string(gHour) + " of 16 >", ""};
+    static const char* labels[DEBUG_N] = {"Map editor", "Ghost", "Invincible", "Time of day", "Back"};
     static const char* help[DEBUG_N] = {
         "Paint the map, carve caves, label dungeons and their doors, set music areas. F1 in it: all its controls.",
         "Walk through walls, water and doors.",
         "Take no harm from blows or hunger.",
         "Set the hour (night is before 3 and after 13).",
-        "Normal: everything at a quarter of the original's pace. Double: half. Quadruple: the original's full speed.",
-        "Enter or Esc (or F10): back to the game."};
+        "Enter or Esc (or F10): back to the game. (Game speed is in Settings.)"};
     drawMenuPanel("Debug", DEBUG_N, labels, vals, &gDebugSel, 0x1E, help[gDebugSel], "Up/Down  Enter  Left/Right: change  Esc / F10 / right-click: back");
 }
 static void openEditor();
@@ -1720,8 +1704,7 @@ static void debugKey(SDL_Keycode key) {
     if (d && gDebugSel == 1) gGhost = !gGhost;
     if (d && gDebugSel == 2) gInvincible = !gInvincible;
     if (d && gDebugSel == 3) gHour = (gHour + d + 16) % 16;
-    if (d && gDebugSel == 4) gGameSpeed = 0.25f * float(1 << ((speedLevel() + d + 3) % 3));
-    if (d && gDebugSel > 0 && gDebugSel < 5) saveSettings();
+    if (d && gDebugSel > 0 && gDebugSel < 4) saveSettings();
     if (key == SDLK_ESCAPE || key == SDLK_F10 || (ok && gDebugSel == DEBUG_N - 1)) gState = gDebugBack;
 }
 
@@ -2214,11 +2197,12 @@ static void handleKey(SDL_Keycode key) {
         if (key == SDLK_DOWN) gSetSel = (gSetSel + 1) % SET_N;
         if (ok && gSetSel <= 2) { gDropOpen = gSetSel; gDropSel = dropValue(gSetSel); return; }
         int d = key == SDLK_LEFT ? -1 : key == SDLK_RIGHT ? 1 : 0;
-        if (ok && gSetSel >= 3 && gSetSel <= 5) d = 1;
+        if (ok && ((gSetSel >= 3 && gSetSel <= 5) || gSetSel == 7)) d = 1;
         if (d && gSetSel <= 2) { int n = (int)dropChoices(gSetSel).size(); setDrop(gSetSel, (dropValue(gSetSel) + d + n) % n); }
         if (d && gSetSel == 3) gMusicVol = std::max(0, std::min(10, gMusicVol + d));
         if (d && gSetSel == 4) gSounds = !gSounds;
         if (d && gSetSel == 5) gWorldMusic = !gWorldMusic;
+        if (d && gSetSel == 7) gGameSpeed = 0.25f * float(1 << ((speedLevel() + d + 3) % 3));
         if (gSetSel == 6) {   // the music test
             if (d) { gTestSel = (gTestSel + d + 11) % 11; if (!gTestTune.empty()) gTestTune = TUNES[gTestSel]; }
             if (ok) gTestTune = gTestTune.empty() ? TUNES[gTestSel] : "";
@@ -2943,6 +2927,8 @@ int main(int argc, char** argv) {
         else if (m == "create") { gState = ST_CREATE; gSel = argc > 3 ? atoi(argv[3]) : 1; }
         else if (m == "inv") { finishCreate(); gState = ST_INV; }
         else if (m == "map") { finishCreate(); gState = ST_MAP; }
+        else if (m == "settings") { finishCreate(); gState = ST_PLAY; openSettings(); gSetSel = argc > 3 ? atoi(argv[3]) : 7; }
+        else if (m == "debug") { finishCreate(); gState = ST_PLAY; openDebug(); }
         else if (m == "options") { finishCreate(); doOptions(); }
         else if (m == "town") { finishCreate(); }
         else if (m == "play") { finishCreate(); if (argc > 3) gView = (float)atof(argv[3]); }

@@ -18,7 +18,7 @@ jobs:
           sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev \
             libxss-dev libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl1-mesa-dev libgl1-mesa-dev \
             libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libibus-1.0-dev
-      - run: cmake -S . -B out -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON
+      - run: cmake -S . -B out -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=ON -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON
       - run: cmake --build out -j4
       - run: |
           mkdir -p pkg/TimesOfLoreLucid
@@ -38,7 +38,7 @@ jobs:
         with:
           msystem: MINGW64
           install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-python
-      - run: cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON
+      - run: cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=ON -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON
       - run: cmake --build out
       - run: |
           cp out/bin/TimesOfLoreLucid.exe TimesOfLoreLucid.exe
@@ -50,7 +50,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B out -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=OFF -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+      - run: cmake -S . -B out -DCMAKE_BUILD_TYPE=Release -DTOL_DEBUG=ON -DTOL_BUNDLED_SDL=ON -DTOL_EMBED=ON "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
       - run: cmake --build out -j4
       - run: |
           APP="out/bin/Times of Lore Lucid.app"

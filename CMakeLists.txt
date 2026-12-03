@@ -87,9 +87,9 @@ endif()
 option(TOL_DEBUG "Include the debug menu (map editor, cheats)" ON)
 target_compile_definitions(times-of-lore PRIVATE TOL_DEBUG=$<IF:$<BOOL:${TOL_DEBUG}>,1,0>)
 target_compile_options(times-of-lore PRIVATE -Wall -Wextra -Wno-unused-parameter -Wno-null-pointer-subtraction -Wno-unknown-warning-option)
-if(TOL_DEBUG)
+if(CMAKE_BINARY_DIR STREQUAL "${CMAKE_SOURCE_DIR}/build")   # your own build: build/bin (run.sh)
   set_target_properties(times-of-lore PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/build/bin)
-else()   # a release build goes beside its own build files, never over your own copy
+else()   # any other build goes beside its own build files, never over your own copy
   set_target_properties(times-of-lore PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 endif()
 
