@@ -70,7 +70,7 @@ static int gTW = 320, gTH = 200;          // put()'s coordinates: the original's
 static int gTS = RS;                      // pixels per coordinate on the target (RS on the screen, 1 in the world view)
 static std::vector<uint32_t> gWorldFb;
 static float gView = 1.0f;  // world zoom: 1 = the original's size; +/-, mouse wheel, right stick
-static const float VIEW_MIN = 0.2f, VIEW_MAX = 1.0f;   // 1: the original's size; 0.2: five times further out
+static const float VIEW_MIN = 1.f / 3, VIEW_MAX = 1.0f;   // 1: the original's size; 1/3: three times further out (the user, 2026-12-03)
 static uint8_t gFont[128 * 8];  // the game's own font (TOL.CH): leftmost pixel in the top bit
 static bool gHaveFont = false;
 static SDL_GameController* gPad = nullptr;
@@ -1089,8 +1089,46 @@ static void openMap() {   // the paper map - no use in a dust storm
     if (gDust > 0.4f) { say("The dust is too thick - you can't make out your map."); return; }
     gState = ST_MAP;
 }
-static void zoomBy(float f) {   // (underground: from no further out than twice the distance)
-    float lo = gBoundOn ? 0.5f : VIEW_MIN;
+// Forests (the user, 2026-12-03): among the trees you cannot zoom out at all. A tree cell is a
+// solid one (class 1) drawn mostly green; a forest is where they fill much of the ground round you.
+static bool treeCell(int c) {
+    static std::vector<int8_t> t;
+    if (c < 0 || c >= 640 || !gCellImg) return false;
+    if (t.empty()) {
+        t.assign(640, 0);
+        for (int k = 0; k < 640; ++k) {
+            int green = 0;
+            for (int j = 0; j < 8; ++j) for (int i = 0; i < 8; ++i) {
+                uint32_t v = gCellImg->px[((k / 40) * 8 + j) * gCellImg->w + (k % 40) * 8 + i];
+                int r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
+                if ((v >> 24) && g > r + 40 && g > b + 40) green++;
+            }
+            t[k] = green >= 20;
+        }
+    }
+    return t[c];
+}
+static float forestShare(int hx, int hy) {   // trees' share of the ground within 16 cells
+    int n = 0, all = 0;
+    for (int j = -16; j <= 16; j += 2)
+        for (int i = -16; i <= 16; i += 2, ++all) {
+            int x = (hx + i) & 2047, y = (hy + j) & 2047;
+            if (classAt(x, y) == 1 && treeCell(cellAt(x, y))) n++;
+        }
+    return float(n) / all;
+}
+static bool inForest() {
+    if (gInside >= 0 || gDungeon || gOtherDim || gBoundOn) return false;
+    static int lx = -1, ly = -1; static bool was = false;
+    int hx = (gPlayer.x >> 3) & 2047, hy = (gPlayer.y >> 3) & 2047;
+    if (hx == lx && hy == ly) return was;
+    lx = hx; ly = hy;
+    float f = forestShare(hx, hy);
+    was = was ? f > 0.18f : f > 0.25f;   // (a little apart, so the edge of a wood does not flicker)
+    return was;
+}
+static void zoomBy(float f) {   // (underground: from no further out than twice the distance; in a forest: not at all)
+    float lo = inForest() ? 1.0f : gBoundOn ? 0.5f : VIEW_MIN;
     gView = std::max(lo, std::min(VIEW_MAX, std::max(gView, lo) * f));
 }
 
@@ -2436,6 +2474,8 @@ static void update(float dt) {
     updateMusic();
     padMenuStick(dt);
     padZoom(dt);
+    if (gView < 1.f && (gState == ST_PLAY || gState == ST_TOWN) && inForest())   // into a forest: the view closes in
+        gView = std::min(1.f, gView + (1.f - gView) * std::min(1.f, dt * 3.f) + dt * 0.05f);
     static State prev = ST_TITLE;
     if (gState == ST_TITLE && prev != ST_TITLE) gTitleT = TITLE_DOORS + TITLE_LOGO;  // back from game: no replay
     if (gState == ST_TITLE) {
@@ -2492,6 +2532,7 @@ static void update(float dt) {
             activate(k);
             guestStick(dt);
             padZoom(dt);
+            if (gView < 1.f && inForest()) gView = std::min(1.f, gView + (1.f - gView) * std::min(1.f, dt * 3.f) + dt * 0.05f);
             if (runs) {
                 guestFrame(dt);
                 if (gState == ST_PLAY && gChoices.empty() && !inConversation()) modernMove(dt * gGameSpeed);
@@ -3243,6 +3284,19 @@ int main(int argc, char** argv) {
         if (getenv("TOL_TYPES")) for (int t = 0; t < 71; ++t) printf("type %d 0x%02x %s hp %d anim %d colour %d flags 0x%x\n", t, t, nameOf(t).c_str(), gStatHp[gTypes[t].stat], gTypes[t].anim, gTypes[t].colour, gStatFlags[gTypes[t].stat]);
         if (getenv("TOL_NAMES")) { for (int i = 0; i < 28; ++i) printf("name %d %s\n", i, objectName(i));
             for (int t : {0x00, 0x08, 0x33, 0x2C, 0x15, 0x17, 0x1E, 0x24, 0x35, 0x22, 0x3B, 0x2B, 0x10, 0x36, 0x38}) { int h = gTypes[t].home; int x = h >= 0 && h < 118 ? gLocs[h].x / 8 : -1, y = h >= 0 && h < 118 ? gLocs[h].y / 8 : -1; printf("type 0x%02x %s at %d,%d town %s\n", t, nameOf(t).c_str(), x, y, x >= 0 && townOf(x, y, 4096) >= 0 ? thingName(41 + townOf(x, y, 4096)).c_str() : "-"); } }
+        if (getenv("TOL_ZOOMTEST")) {   // zooming out as far as it goes: in the inn's town, then in the Dark Forest
+            gInside = -1; gDungeon = false; gOtherDim = false; gBoundOn = false;
+            gPlayer.x = 700 * 8; gPlayer.y = 640 * 8; gView = 1; for (int i = 0; i < 40; ++i) zoomBy(0.8f);
+            printf("zoomtest: open country %.3f (forest %d)\n", gView, (int)inForest());
+            for (auto [nm, x, y] : {std::tuple{"Eralan", 659, 588}, {"Eralan inn", 690, 610}, {"Treela", 1367, 667}, {"Rhyder", 1205, 154}, {"Hampton", 1505, 895}, {"dark forest", 400, 300}, {"dark forest 2", 500, 380}, {"enchanted", 1100, 600}, {"enchanted pool", 951, 587}})
+                printf("zoomtest: share at %s %.2f\n", nm, forestShare(x, y));
+            gPlayer.x = 400 * 8; gPlayer.y = 300 * 8; for (int i = 0; i < 40; ++i) zoomBy(0.8f);
+            printf("zoomtest: dark forest %.3f (forest %d, share %.2f, inside %d dungeon %d other %d bound %d)\n", gView, (int)inForest(), forestShare(400, 300), gInside, (int)gDungeon, (int)gOtherDim, (int)gBoundOn);
+        }
+        if (getenv("TOL_FORESTMAP")) {   // where you cannot zoom out: '#' forest, '.' trees but not enough, every 16 cells
+            gInside = -1; gDungeon = false; gOtherDim = false; gBoundOn = false;
+            for (int y = 0; y < 1024; y += 16) { for (int x = 0; x < 2048; x += 16) { float f = forestShare(x, y); printf("%c", f > 0.25f ? '#' : f > 0.12f ? '.' : ' '); } printf("|%d\n", y); }
+        }
         if (getenv("TOL_FORESTS")) {   // the Enchanted Forest's tree cells; where else they grow thick
             gInside = -1; gDungeon = false;
             std::map<int, int> trees;
