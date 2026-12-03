@@ -1,5 +1,6 @@
 Times of Lore Lucid
 ===================
+Mod by Mark Barazzuol.
 
 A new engine for Times of Lore (Origin Systems, 1988), the action role-playing game, with a
 modern interface, gamepad and mouse support, save slots, a day-and-night light, 32 new places,

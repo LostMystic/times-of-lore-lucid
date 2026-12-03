@@ -1,5 +1,7 @@
 # Times of Lore Lucid — SDL / HTML5 port of Times of Lore
 
+Mod by Mark Barazzuol.
+
 A from-scratch engine for Origin's *Times of Lore* (1988), running on Linux
 with SDL2 and in the browser through Emscripten. It reads the graphics, maps
 and text out of your own copy of the DOS game and uses them directly.
